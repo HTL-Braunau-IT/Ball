@@ -75,7 +75,7 @@ export async function getGraphClient(): Promise<Client> {
             }
           } catch (error) {
             console.error("Error in authProvider:", error);
-            done(error as Error, null);
+            done(error, null);
           }
         })();
       },

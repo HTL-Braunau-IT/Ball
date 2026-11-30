@@ -425,7 +425,7 @@ export default function BuyerPage() {
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !isLoading) {
-      void handleSignIn(e as React.FormEvent);
+      void handleSignIn(e);
     }
   };
 
