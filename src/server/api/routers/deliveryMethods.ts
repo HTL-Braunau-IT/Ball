@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
+import { backendProcedure, createTRPCRouter } from "~/server/api/trpc";
 import { z } from "zod";
 
 export const deliveryMethodsRouter = createTRPCRouter({
-  all: protectedProcedure.query(async ({ ctx }) => {
+  all: backendProcedure.query(async ({ ctx }) => {
     return ctx.db.deliveryMethods.findMany({
       orderBy: {
         id: 'asc'
@@ -10,7 +10,7 @@ export const deliveryMethodsRouter = createTRPCRouter({
     });
   }),
 
-  update: protectedProcedure
+  update: backendProcedure
     .input(
       z.object({
         id: z.number(),

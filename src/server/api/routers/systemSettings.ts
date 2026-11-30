@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from "~/server/api/trpc";
+import { backendProcedure, createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 import { z } from "zod";
 
 export const systemSettingsRouter = createTRPCRouter({
@@ -12,18 +12,9 @@ export const systemSettingsRouter = createTRPCRouter({
   }),
 
   // Toggle sales enabled (admin only)
-  setSalesEnabled: protectedProcedure
+  setSalesEnabled: backendProcedure
     .input(z.object({ enabled: z.boolean() }))
     .mutation(async ({ ctx, input }) => {
-      // Check if user is a backend user (admin)
-      const backendUser = await ctx.db.backendUsers.findUnique({
-        where: { email: ctx.session.user.email! },
-      });
-
-      if (!backendUser) {
-        throw new Error("Unauthorized: Backend access required");
-      }
-
       await ctx.db.systemSettings.upsert({
         where: { id: 1 },
         update: {

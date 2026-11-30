@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from "~/server/api/trpc";
+import { backendProcedure, createTRPCRouter, protectedProcedure, publicProcedure } from "~/server/api/trpc";
 import { z } from "zod";
 import Stripe from "stripe";
 import { env } from "~/env";
@@ -26,7 +26,7 @@ async function isSalesEnabled(ctx: { db: any }): Promise<boolean> {
 }
 
 export const ticketRouter = createTRPCRouter({
-  all: protectedProcedure.query(async ({ ctx }) => {
+  all: backendProcedure.query(async ({ ctx }) => {
     const tickets = await ctx.db.soldTickets.findMany({
       include: { buyer: true },
     });
@@ -730,18 +730,9 @@ export const ticketRouter = createTRPCRouter({
     }),
 
   // Mark ticket as sent and send shipping notification
-  markAsSent: protectedProcedure
+  markAsSent: backendProcedure
     .input(z.object({ ticketId: z.number() }))
     .mutation(async ({ ctx, input }) => {
-      // Check if user is a backend user (admin)
-      const backendUser = await ctx.db.backendUsers.findUnique({
-        where: { email: ctx.session.user.email! },
-      });
-
-      if (!backendUser) {
-        throw new Error("Unauthorized: Backend access required");
-      }
-
       // Get the ticket with buyer information
       const ticket = await ctx.db.soldTickets.findUnique({
         where: { id: input.ticketId },

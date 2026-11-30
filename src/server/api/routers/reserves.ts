@@ -1,9 +1,9 @@
-import { createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
+import { backendProcedure, createTRPCRouter } from "~/server/api/trpc";
 import { reservesInput } from "~/types";
 import { z } from "zod";
 
 export const reservesRouter = createTRPCRouter({
-  all: protectedProcedure.query(async ({ ctx }) => {
+  all: backendProcedure.query(async ({ ctx }) => {
     const reserves = await ctx.db.ticketReserves.findMany({
       include: { 
         type: {
@@ -47,15 +47,15 @@ export const reservesRouter = createTRPCRouter({
     }));
   }),
   
-  getTypes: protectedProcedure.query(async ({ ctx }) => {
+  getTypes: backendProcedure.query(async ({ ctx }) => {
     return ctx.db.buyerGroups.findMany();
   }),
   
-  getDeliveryMethods: protectedProcedure.query(async ({ ctx }) => {
+  getDeliveryMethods: backendProcedure.query(async ({ ctx }) => {
     return ctx.db.deliveryMethods.findMany();
   }),
   
-  create: protectedProcedure.input(reservesInput).mutation(async ({ ctx, input }) => {
+  create: backendProcedure.input(reservesInput).mutation(async ({ ctx, input }) => {
     return ctx.db.ticketReserves.create({
       data: {
         amount: input.amount,
@@ -71,7 +71,7 @@ export const reservesRouter = createTRPCRouter({
     });
   }),
 
-  update: protectedProcedure.input(
+  update: backendProcedure.input(
     reservesInput.extend({
       id: z.number()
     })

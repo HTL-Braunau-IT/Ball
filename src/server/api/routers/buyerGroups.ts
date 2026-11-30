@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
+import { backendProcedure, createTRPCRouter } from "~/server/api/trpc";
 import { z } from "zod";
 
 export const buyerGroupsRouter = createTRPCRouter({
-  all: protectedProcedure.query(async ({ ctx }) => {
+  all: backendProcedure.query(async ({ ctx }) => {
     const buyerGroups = await ctx.db.buyerGroups.findMany({
       include: {
         ticketReserves: {
@@ -32,7 +32,7 @@ export const buyerGroupsRouter = createTRPCRouter({
     }));
   }),
 
-  update: protectedProcedure
+  update: backendProcedure
     .input(
       z.object({
         id: z.number(),
