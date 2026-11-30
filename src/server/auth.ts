@@ -7,6 +7,8 @@ import { db } from "~/server/db";
 
 declare module "next-auth" {
   interface Session {
+    /** Sign-in method: "credentials" (backend password login) or "email" (buyer magic link). */
+    provider?: string;
     user: {
       id: string;
       name?: string | null;
@@ -157,6 +159,7 @@ export const authOptions: NextAuthOptions = {
       if (session?.user && token?.sub) {
         session.user.id = token.sub;
       }
+      session.provider = token?.provider;
       return session;
     },
     jwt: async ({ user, token, account }) => {

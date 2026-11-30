@@ -132,14 +132,18 @@ export const protectedProcedure = t.procedure.use(timingMiddleware).use(enforceU
 /**
  * Backend (staff-only) procedure
  *
- * Like `protectedProcedure`, but additionally requires the signed-in user to be a backend user.
- * Buyers can sign in too, so use this for anything that exposes other people's data or changes
- * shared configuration.
+ * Like `protectedProcedure`, but additionally requires the signed-in user to be a backend user who
+ * signed in with the backend password login (same rule as /api/check-backend-user). Buyers can
+ * sign in too, so use this for anything that exposes other people's data or changes shared
+ * configuration.
  */
 const enforceUserIsBackendUser = t.middleware(async ({ ctx, next }) => {
   const email = ctx.session?.user?.email;
   if (!email) {
     throw new TRPCError({ code: "UNAUTHORIZED" });
+  }
+  if (ctx.session?.provider !== "credentials") {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Backend login required" });
   }
   const backendUser = await ctx.db.backendUsers.findUnique({ where: { email } });
   if (!backendUser) {
