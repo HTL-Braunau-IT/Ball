@@ -1,9 +1,9 @@
-import { createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
+import { backendProcedure, createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
 import { z } from "zod";
 import { sendShippingNotificationEmail, sendPickupNotificationEmail } from "~/utils/email";
 
 export const buyersRouter = createTRPCRouter({
-  all: protectedProcedure.query(async ({ ctx }) => {
+  all: backendProcedure.query(async ({ ctx }) => {
     const buyers = await ctx.db.buyers.findMany({
       include: { group: true, tickets: true }
     });
@@ -40,7 +40,7 @@ export const buyersRouter = createTRPCRouter({
   }),
 
   // Get all buyers with Absolventen group
-  getAlumni: protectedProcedure.query(async ({ ctx }) => {
+  getAlumni: backendProcedure.query(async ({ ctx }) => {
     const alumniGroup = await ctx.db.buyerGroups.findFirst({
       where: { name: "Absolventen" }
     });
@@ -49,19 +49,15 @@ export const buyersRouter = createTRPCRouter({
       return [];
     }
 
-    const buyers = await ctx.db.buyers.findMany({
+    return ctx.db.buyers.findMany({
       where: { groupId: alumniGroup.id },
-      include: { group: true },
+      select: { id: true, name: true, email: true },
       orderBy: { id: 'asc' }
     });
-
-    return buyers.map(({ id, name, email, address, postal, city, country, verified, group }) => ({
-      id, name, email, address, postal, city, country, verified, group
-    }));
   }),
 
   // Import alumni from CSV
-  importAlumni: protectedProcedure
+  importAlumni: backendProcedure
     .input(z.object({
       csvContent: z.string(),
     }))
@@ -188,18 +184,9 @@ export const buyersRouter = createTRPCRouter({
     }),
 
   // Mark all tickets for a buyer as sent
-  markBuyerTicketsAsSent: protectedProcedure
+  markBuyerTicketsAsSent: backendProcedure
     .input(z.object({ buyerId: z.number() }))
     .mutation(async ({ ctx, input }) => {
-      // Check if user is a backend user (admin)
-      const backendUser = await ctx.db.backendUsers.findUnique({
-        where: { email: ctx.session.user.email! },
-      });
-
-      if (!backendUser) {
-        throw new Error("Unauthorized: Backend access required");
-      }
-
       // Get buyer with tickets
       const buyer = await ctx.db.buyers.findUnique({
         where: { id: input.buyerId },

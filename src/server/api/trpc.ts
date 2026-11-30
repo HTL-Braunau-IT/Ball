@@ -6,7 +6,7 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
-import { initTRPC } from "@trpc/server";
+import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
 import { getServerSession } from "next-auth";
@@ -128,3 +128,24 @@ const enforceUserIsAuthed = t.middleware(({ ctx, next }) => {
 });
 
 export const protectedProcedure = t.procedure.use(timingMiddleware).use(enforceUserIsAuthed);
+
+/**
+ * Backend (staff-only) procedure
+ *
+ * Like `protectedProcedure`, but additionally requires the signed-in user to be a backend user.
+ * Buyers can sign in too, so use this for anything that exposes other people's data or changes
+ * shared configuration.
+ */
+const enforceUserIsBackendUser = t.middleware(async ({ ctx, next }) => {
+  const email = ctx.session?.user?.email;
+  if (!email) {
+    throw new TRPCError({ code: "UNAUTHORIZED" });
+  }
+  const backendUser = await ctx.db.backendUsers.findUnique({ where: { email } });
+  if (!backendUser) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Backend access required" });
+  }
+  return next({ ctx: { backendUser } });
+});
+
+export const backendProcedure = protectedProcedure.use(enforceUserIsBackendUser);
