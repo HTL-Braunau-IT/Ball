@@ -2,7 +2,7 @@ import "~/styles/globals.css";
 import "~/styles/noir.css";
 
 import { type Metadata } from "next";
-import { Cormorant_Garamond, Inter, Manrope, Oswald } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 
 import { Providers } from "~/components/providers";
 import Footer from "~/components/Footer";
@@ -21,30 +21,17 @@ const inter = Inter({
   weight: ["300", "400", "500", "600"],
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["500"],
-  style: ["normal", "italic"],
-});
-
 const oswald = Oswald({
   subsets: ["latin"],
   variable: "--font-oswald",
-  weight: ["300", "400", "500"],
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={`${inter.variable} ${cormorant.variable} ${oswald.variable} ${manrope.variable}`}>
+    <html lang="de" className={`${inter.variable} ${oswald.variable}`}>
       <body>
         <Providers>
           <PublicTheme>

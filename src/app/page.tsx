@@ -201,10 +201,7 @@ export default async function Home() {
             </div>
             <div className="facts-item">
               <span className="n-eyebrow">Alter</span>
-              <span>
-                Ab 18 Jahren, ab 16 mit{" "}
-                <a href="#faq" className="n-link">Einverständniserklärung</a>.
-              </span>
+              <span>Ab 16 Jahren. Kein Einlass unter 16.</span>
             </div>
             <div className="facts-item">
               <span className="n-eyebrow">Anfahrt</span>
@@ -265,7 +262,8 @@ export default async function Home() {
                 <ul className="list-disc pl-5 space-y-2">
                   <li>Elegante Abendkleider</li>
                   <li>Lange, schicke Cocktailkleider</li>
-                  <li>Hohe Schuhe (auch Wechselschuhe erlaubt)</li>
+                  <li>Elegante Jumpsuits oder Hosenanzüge</li>
+                  <li>Elegante Schuhe (z.&nbsp;B. High Heels, Pumps oder Ballerinas)</li>
                 </ul>
               </div>
               <div className="card">
@@ -289,11 +287,21 @@ export default async function Home() {
                 Wann startet der Kartenverkauf?
                 <span className="faq-plus" aria-hidden="true">+</span>
               </summary>
-              <p>
-                {TICKET_SALE_DATE
-                  ? <>Der Kartenverkauf startet am {formatDate(TICKET_SALE_DATE)} um {formatTime(TICKET_SALE_DATE)} Uhr. Der Countdown oben zeigt die verbleibende Zeit an.</>
-                  : <>Der Termin für den Kartenverkauf wird in Kürze bekanntgegeben.</>}
-              </p>
+              {TICKET_SALE_DATE || ALUMNI_TICKET_SALE_DATE ? (
+                <ul className="list-disc pl-5 space-y-1">
+                  {ALUMNI_TICKET_SALE_DATE && (
+                    <li>
+                      Absolventen: ab {formatDate(ALUMNI_TICKET_SALE_DATE)}, {formatTime(ALUMNI_TICKET_SALE_DATE)} Uhr
+                      (bis 11.12.2026, 24:00 Uhr)
+                    </li>
+                  )}
+                  {TICKET_SALE_DATE && (
+                    <li>Öffentlich: ab {formatDate(TICKET_SALE_DATE)}, {formatTime(TICKET_SALE_DATE)} Uhr</li>
+                  )}
+                </ul>
+              ) : (
+                <p>Der Termin für den Kartenverkauf wird in Kürze bekanntgegeben.</p>
+              )}
             </details>
             <details className="faq-item">
               <summary>
@@ -301,15 +309,47 @@ export default async function Home() {
                 <span className="faq-plus" aria-hidden="true">+</span>
               </summary>
               <p>
-                Der Ball ist grundsätzlich ab 18 Jahren. Ab 16 darf man an dem Ball jedoch mit einer
-                Einverständniserklärung der Eltern und in Begleitung einer volljährigen Person teilnehmen.{" "}
-                <a
-                  href="/einverstaendniserklaerung/einverstaendniserklaerung_muttizettel.pdf"
-                  download="Einverständniserklärung_Muttizettel.pdf"
-                  className="n-link"
-                >
-                  Einverständniserklärung herunterladen
-                </a>
+                Einlass ab 16 Jahren, unter 16 ist kein Einlass möglich. Unser Ball ist heuer bereits ab
+                16 Jahren zugänglich. Ein Muttizettel bzw. eine schriftliche Erziehungsbeauftragung ist
+                nicht erforderlich.
+              </p>
+            </details>
+            <details className="faq-item">
+              <summary>
+                Darf ich mit Tracht auf den Ball?
+                <span className="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Nein, nur mit Anzug oder Smoking. Alle Details finden Sie beim{" "}
+                <a href="#dresscode" className="n-link">Dresscode</a>.
+              </p>
+            </details>
+            <details className="faq-item">
+              <summary>
+                Bis wann ist Einlass?
+                <span className="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>Einlass ausschließlich bis 23:00 Uhr.</p>
+            </details>
+            <details className="faq-item">
+              <summary>
+                Wann kann mir der Einlass verwehrt werden?
+                <span className="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Offensichtlich alkoholisierten Personen wird der Eintritt verwehrt.</li>
+                <li>Bei Drogenkonsum.</li>
+                <li>Bei Rauchen und/oder Vapen im Gebäude.</li>
+              </ul>
+            </details>
+            <details className="faq-item">
+              <summary>
+                Bis wann gibt es einen Postversand?
+                <span className="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Alle Karten, die bis zum 21.12.2026 um 24:00 Uhr bestellt werden, können wir mit der Post
+                versenden.
               </p>
             </details>
             <details className="faq-item">

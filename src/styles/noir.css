@@ -24,9 +24,9 @@
   --n-warn: #e3a04f;
   --n-error: #e5736a;
 
-  --n-font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --n-font-display: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
   --n-font-label: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
-  --n-font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --n-font-body: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
 
   /* Legacy variables used across the existing public pages */
   --color-gold-light: var(--n-amber);
@@ -970,7 +970,8 @@
   transform: rotate(45deg);
 }
 
-.faq-item p {
+.faq-item p,
+.faq-item ul {
   margin: 0 0 1.5rem;
   color: var(--n-muted);
 }
