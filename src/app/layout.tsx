@@ -11,7 +11,13 @@ import PublicTheme from "~/components/PublicTheme";
 export const metadata: Metadata = {
   title: "Ball der HTL Braunau 2027 – Prison Break",
   description: "Ball der HTL Braunau 2027 – Prison Break – Raus in die Freiheit. Karten, Zeitplan, Lageplan und alle Informationen zum Ball am 15. Jänner 2027.",
-  icons: [{ rel: "icon", url: "/icons/favicon.ico" }],
+  icons: {
+    icon: [
+      { url: "/icons/favicon.ico", sizes: "48x48" },
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 
 // Inter is still used by the backend
