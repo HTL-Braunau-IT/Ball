@@ -182,7 +182,7 @@ export default function BackendLayout({
             <div className="flex justify-between h-14 px-4 sm:px-6 lg:px-8">
               <div className="flex items-center gap-6">
                 <div className="flex-shrink-0 flex flex-col justify-center items-center text-gray-600 text-center">
-                  <span className="text-base font-medium tracking-wide">HTL Ball 2026</span>
+                  <span className="text-base font-medium tracking-wide">HTL Ball 2027</span>
                   <span className="text-[10px] font-bold tracking-widest uppercase text-violet-600">Backend</span>
                 </div>
                 <div className="hidden sm:flex sm:items-center sm:gap-1">

@@ -426,8 +426,8 @@ export const ticketRouter = createTRPCRouter({
             price_data: {
               currency: "eur",
               product_data: {
-                name: `HTL Ball 2026 - ${ticketReserve.type[0]?.name || "Ticket"}`,
-                description: `Ticket für den HTL Ball 2026 - Ball der Auserwählten`,
+                name: `HTL Ball 2027 - ${ticketReserve.type[0]?.name || "Ticket"}`,
+                description: `Ticket für den HTL Ball 2027 - Raus in die Freiheit`,
               },
               unit_amount: ticketReserve.price * 100, // Convert to cents
             },
@@ -678,8 +678,8 @@ export const ticketRouter = createTRPCRouter({
             price_data: {
               currency: "eur",
               product_data: {
-                name: `HTL Ball 2026 - ${ticketReserve.type[0]?.name || "Ticket"}`,
-                description: `Ticket für den HTL Ball 2026 - Ball der Auserwählten`,
+                name: `HTL Ball 2027 - ${ticketReserve.type[0]?.name || "Ticket"}`,
+                description: `Ticket für den HTL Ball 2027 - Raus in die Freiheit`,
               },
               unit_amount: ticketReserve.price * 100,
             },
