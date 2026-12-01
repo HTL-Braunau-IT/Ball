@@ -57,7 +57,7 @@ export default function SalesKillSwitch() {
           disabled={setSalesEnabled.isPending}
           className={`ml-4 px-6 py-3 rounded-md text-sm font-medium transition-colors ${
             salesEnabled
-              ? "bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100"
+              ? "bg-red-100 text-red-700 ring-1 ring-red-200 hover:bg-white"
               : "bg-green-50 text-green-700 ring-1 ring-green-200 hover:bg-green-100"
           } disabled:opacity-50 disabled:cursor-not-allowed`}
         >
