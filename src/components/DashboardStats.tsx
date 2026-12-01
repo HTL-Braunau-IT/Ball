@@ -7,7 +7,7 @@ export default function DashboardStats() {
 
     if (isLoading) {
         return (
-            <div className="bg-gray-50 py-1 px-4 rounded-lg">
+            <div className="bg-white/40 backdrop-filter backdrop-blur-sm rounded-lg p-4 mt-4">
                 <div className="text-center text-gray-600">Lade Übersicht...</div>
             </div>
         );
@@ -15,7 +15,7 @@ export default function DashboardStats() {
 
     if (isError) {
         return (
-            <div className="bg-red-50 py-1 px-4 rounded-lg">
+            <div className="bg-red-50 backdrop-filter backdrop-blur-sm rounded-lg p-4 mt-4">
                 <div className="text-center text-red-600">Fehler beim Laden: {error.message}</div>
             </div>
         );
@@ -23,7 +23,7 @@ export default function DashboardStats() {
 
     if (!data || data.length === 0) {
         return (
-            <div className="bg-gray-50 py-1 px-4 rounded-lg">
+            <div className="bg-white/40 backdrop-filter backdrop-blur-sm rounded-lg p-4 mt-4">
                 <div className="text-center text-gray-600">Keine Daten gefunden.</div>
             </div>
         );
