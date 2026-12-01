@@ -109,7 +109,7 @@ export default function BackendLayout({
           <div className="rounded-xl bg-white/40 backdrop-blur-sm shadow-sm ring-1 ring-gray-200 p-8">
             <div className="text-center mb-6">
               <div className="flex flex-col justify-center items-center text-gray-600 mb-4">
-                <span className="text-xl font-medium tracking-wide">HTL Ball 2026</span>
+                <span className="text-xl font-medium tracking-wide">HTL Ball 2027</span>
                 <span className="text-xs font-bold tracking-widest uppercase" style={{ color: '#A5662F' }}>Backend</span>
               </div>
               <h1 className="text-2xl font-bold text-gray-900">Anmeldung</h1>
