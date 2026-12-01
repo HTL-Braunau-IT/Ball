@@ -133,7 +133,7 @@ export default function BackendLayout({
             <form onSubmit={handleSignIn} className="space-y-5">
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  Email Adresse
+                  Email
                 </label>
                 <input
                   id="email"
@@ -142,7 +142,7 @@ export default function BackendLayout({
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#E6C39A] focus:border-[#E6C39A] bg-white/80 backdrop-blur-sm"
-                  placeholder="Email Adresse"
+                  placeholder="Email"
                 />
               </div>
               <div>
